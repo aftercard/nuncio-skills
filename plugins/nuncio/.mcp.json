@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nuncio": {
+      "type": "http",
+      "url": "https://mcp.nuncio.one/mcp"
+    }
+  }
+}

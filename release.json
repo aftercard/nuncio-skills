@@ -1,0 +1,429 @@
+{
+  "repository": "aftercard/nuncio-skills",
+  "version": "2.0.18",
+  "tag": "nuncio-v2.0.18",
+  "endpoint": "https://mcp.nuncio.one/mcp",
+  "sourceRepository": "aftercard/aftercard",
+  "sourceRevision": "f9ccee9b11a61a1798579ec3a03d3b266c8e3905",
+  "sourceContentDigest": "c5e106734e597dc2e9a52fdc820867fdd3bcfe336c06a3bf1ccb2760ac45abe1",
+  "sources": [
+    {
+      "path": "apps/mcp/src/mcp/register-capabilities.ts",
+      "sha256": "88a34531fe4165bc47a314596dcba339e7248b65cccf593010d37f8dbb041db2"
+    },
+    {
+      "path": "apps/mcp/src/mcp/server.ts",
+      "sha256": "ff2c97e355485ab2843f56f8ee25fdac585017e1d636cfd2e44600d08932dbe5"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/account-activity.ts",
+      "sha256": "ddc9e5cd93ce062d3a2122f9046c0d66e2b0abf1ff2fea3dc9e1f6e3d3075502"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/account-status.ts",
+      "sha256": "01efaf249fd58f4a6c8962f35088cd74115c818afa8d267572e3446bbe4a4278"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/app-tool.ts",
+      "sha256": "97f9780cb680ba125a9aec001b7eeabe245d756dcf28fdc77304e9c347e93432"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/checkout-contract.ts",
+      "sha256": "91afe08c69440492b76acaaa47f10fb34ca38d0131929a951e0207d37cf850ed"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/checkout-sessions.ts",
+      "sha256": "c5dc19c74d2e1fe4ce8bbdcec17ccf22e41a7a4504930e22037bf1cda1a80d96"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/choice-contract.ts",
+      "sha256": "aa41384743c813cb8722dc60d08132efccc866b3249a7a353be7d08c6f8ddf34"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/dynamic-skills.ts",
+      "sha256": "af6d36c674b9e8a6c2377f2e418e3bac784a891fff08f135bfd7e3f9f8ca897c"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/email-contract.ts",
+      "sha256": "bfbf6b27a9d0298cf2b2f6e9628dac1ef09c90caba24edcba720b40a0e140c66"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/email.ts",
+      "sha256": "97c956a353a3d82b2876e89b34ececbfc3f346e341a3c9145f9e925cac969601"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/hosted-links.ts",
+      "sha256": "0ec10980b2c620ee0cc46bf05b80244c6b4e64fb82664f7e7c6f1ceaa1a8fee7"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/identity-verification-support.ts",
+      "sha256": "17e8d8cb5abb1a7855aabdedf0343dc6facc53a6774e2ab8a2640aa050bee003"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/kyc.ts",
+      "sha256": "e48a2793dd8b7fa4a3c79e2f36fa70aedc5bd1d1b4b469b29940576dca0c4201"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/magic-card-appearance-schema.ts",
+      "sha256": "6e11bf154ff2460a256b19cca9db4b57ef86171420a8cafde5e8fb363c7d6025"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/merchant-check.ts",
+      "sha256": "2a2a8916f238b06bbc9fcd05d526d544d81d4f9f4a4bd6ecbac179c39c9d0280"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/nuncio-status.ts",
+      "sha256": "29768484299613e7d6a6a4b411cfdd215546a5a836cf6f667cdf16e1278be1ff"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/payment-api-error.ts",
+      "sha256": "0962c8f07c3608b553acf5e789a2be93c42e32ce3ce62445c91a07ad47476c81"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/payment-operation-contract.ts",
+      "sha256": "e1893d3e0f73130f22919b7c62b13590ee33086944eff690b10ea767409c89fb"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/payment-run-contract.ts",
+      "sha256": "2ccbd931030335304a6c25082f44e18e91583d89bbb0d91d18034c88de047cf9"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/payment-runs.ts",
+      "sha256": "0a0e08a87203dba3611e555d087f86a3bc255a7e9f2c85024bd18f3eba0c9007"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/payments.ts",
+      "sha256": "e263e92a0343aa14b0037c7f8e616517fadbcbb8054c4e9d5fb602896f284efe"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/preferences.ts",
+      "sha256": "2e8785807650d551340c0efe88c0dd152297cb033f24bacb13221fba36374f97"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/provider-mcp.ts",
+      "sha256": "5b8faa5a96e346126d7a44980b84860f31a46a9f19a1e145790095f1ba8245e6"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/provider-method-search.ts",
+      "sha256": "c98b43b6cfb112a3e4e9f1bef5dff72f80409042de17acb161fbe79d1d3f1dbd"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/provider-outcome.ts",
+      "sha256": "d62354c4f80f90cc4dca440f420a1a1431fa461ad066e0882b76bef0e7697ab9"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/purchasing-context-schemas.ts",
+      "sha256": "5440775c8bc61e13d1511ce9e58fd15eeb71b62b53e19c6f1a387dbd2c8dcbd4"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/runtime-choice.ts",
+      "sha256": "f123609352990c4d0f79e62dea8b887fd881cd0cefec2f3803763972a7de6701"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/runtime-request-contract.ts",
+      "sha256": "0a2aad2baa80ae71af9b47ec9723a007cfb79dc50b1973cb4081be21424887c0"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/runtime-request-links.ts",
+      "sha256": "ec0a820166c5f6ea360c2f93856947602349674bb3488b953a62256b2b5bb454"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/runtime-request-tasks.ts",
+      "sha256": "216582c55c76807136b66285bc30700b5160ef27a89ad103e791ad33699cefed"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/runtime-requests.ts",
+      "sha256": "3a271538fd8cadb664b89ea20dc6ff0f6e3427085e10de0802934fff475ee29d"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/runtime-status.ts",
+      "sha256": "e7bde9cf06e1a22f0611e129f2d5abe1bbc9d55134e420bcf07da8cf8d8d5568"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/secret-execution-contract.ts",
+      "sha256": "d6aa7490cdeea122fea4224d5e4dce48abbffd511eaddc2b01329f9d053eff10"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/secret-execution.ts",
+      "sha256": "8a59d8dce6d7bbe67de3f340bbc4a3c385b9fc0afceac822233ed7508b48d0cc"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/secret-save.ts",
+      "sha256": "d92d1bb7c1c9159f6d7bf3c7c40a0974b7af29f0eb63d42918527e4382089ea4"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/secrets.ts",
+      "sha256": "bd78253a1eaf4f65fb456a0d77533d45a0dbbcaf69c8b2042052821129e0b8d7"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/shared.ts",
+      "sha256": "aad7ce78cc7d5acbc6bfc4231660ec89b7ce8338850666c80f74fa0f994664ca"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/subscription-details-contract.ts",
+      "sha256": "d5cbeb8d4383454f90bcc9d21cdf3c00dd323f83f3fe21ce7ace35978feae7b1"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/subscription-enrollment.ts",
+      "sha256": "584311987a6bd07370cb33709b11c7d737244eeae648fddbb8d2c4bf33389a46"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/subscriptions.ts",
+      "sha256": "306a91d634c521c0bec21bc75cab1ba43a8b48cdece82e91eec476011c2ed824"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/tasks.ts",
+      "sha256": "4cfaedd07685ff3f7f47ff98bfc566a570636a294de27a5ded52d21c4f4a7e72"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/tool-error.ts",
+      "sha256": "46fe1aaebf0f08771d53d85b104a19ef5300240d6018061556a80c9629db12fe"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/topup-addresses.ts",
+      "sha256": "e1013b31ca9d2a17ecc3cbe8fc55dcca99535e1123fdb44895f5d66ec8c5de61"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/topup-link.ts",
+      "sha256": "aee5878324628bddd8503162403eddfe8ebdfc043b238d20bc33270317c8b491"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/topup.ts",
+      "sha256": "8805782e829808878334211f8799a0c13867d29bc73b62f7fb380ee11fadb5fe"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/view-links.ts",
+      "sha256": "e247be4500e8ab9146dc1b63fef793764746fa8820dd622c139add0b705215e2"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/wallet-topup.ts",
+      "sha256": "066a97c7f23d4fdbe09aa8ce224f6034b84a809cc85530c781b735788ef235cf"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/web-search-schemas.ts",
+      "sha256": "a654ea3cf1867840f41d62dde92ea6183833b44d800311824454dca02ecdeb95"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/web-search.ts",
+      "sha256": "f0187eeecb9ac9cdd444eae6a2b5f40354e8449e456e3c0ce9764d5ef5a1ea93"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/x402-merchant-diagnostic.ts",
+      "sha256": "3b80b12a4da29c1ff219ff7c643e659850d86a90c254fcd0384a66239a926a80"
+    },
+    {
+      "path": "apps/mcp/src/mcp/tools/x402-result-integrity.ts",
+      "sha256": "14a0f3813b62974337b8b8a0c8595c999199a2e8a02d091d4a7fce8187916274"
+    },
+    {
+      "path": "packages/agent-skills/scripts/build-aftercard-skills.mjs",
+      "sha256": "e1fe06117e238ae17b6c31bf931efd74682c15f4bd7cf9e9b2895e9396332b87"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/accounts.md",
+      "sha256": "de0fdbce97258df7c066dc86c98d5199930fee1d6b8b16425a7ba9cd9d23ebbd"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/browser.md",
+      "sha256": "c9efe1d9131e7b76614bfbac986c63e057c0060300148ac17c20290bc1ae85c9"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/connection.md",
+      "sha256": "f183da9d427699a6a478d14a84affd4ecbef59d27d72300d41f34c4ed15f3189"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/payments.md",
+      "sha256": "a8582f279ebe4d618c93acdc651f0946fc97d457971ea8bbd0e8010abb0c4570"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/requests-and-email.md",
+      "sha256": "dd008ff0044ac5edfcbcbe728eba1e2a0515ab19a1028dcd6a06f545c83568fc"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/research.md",
+      "sha256": "236f2d3933b44c198d942b68d143b5369e1a435df40456bd7bab3fb5617d22d5"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/secrets.md",
+      "sha256": "8d1928e4b3646561e389f6229893b5ebbc714476c40c65018be07f9cc787f40a"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/references/subscriptions.md",
+      "sha256": "c2c85d08da834847b8d7b69f03c7c246ee64ec63f87975cf898775fdbdc44d02"
+    },
+    {
+      "path": "packages/agent-skills/skills/aftercard/SKILL.md",
+      "sha256": "0fe1c2a68788edf894fcbab31df639cdc0bdd94669cf0186f1b9ef145bfba6bb"
+    },
+    {
+      "path": "packages/agents/src/api/nuncio-mcp-setup.mjs",
+      "sha256": "1609677e83fa5dd2367f4d27bdf545a8ca2c6960cff0331670b787d02724f799"
+    }
+  ],
+  "files": [
+    {
+      "path": ".agents/plugins/marketplace.json",
+      "sha256": "df18f4400578e8068245d41e7997f642561055557c3085ee6351f43a1d20e9c8"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "sha256": "434eb09c01e0b827fe3ae5727aed287a54fd9c56cdbde0aaa9ac61b9a6259e00"
+    },
+    {
+      "path": "docs/connection.md",
+      "sha256": "46992e6a7a0d0db3084654d50fd172407f6047134a89aea9ada3443842ccaa8f"
+    },
+    {
+      "path": "docs/install.md",
+      "sha256": "87d17eb3440c717891d390fffc69daca15ada48087ffa3be034d25d56be69c63"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "0aacd4d57337e1a09d7239190cdac57ff1b17fce77fd953c4951e11a0253cfef"
+    },
+    {
+      "path": "manifests/tools.json",
+      "sha256": "abbf7651b90e0c1d3be2b95bce374418947641f25cdb953a26c9b2c00606fe07"
+    },
+    {
+      "path": "plugins/nuncio/.claude-plugin/plugin.json",
+      "sha256": "5ceed02ff608cf9a627a976ac017104e26b6555173d2747798c74f35918b784d"
+    },
+    {
+      "path": "plugins/nuncio/.codex-plugin/plugin.json",
+      "sha256": "ed3a0128d61e0796fc491ad8b87006657a9b527c7382490801745be2976a0634"
+    },
+    {
+      "path": "plugins/nuncio/.mcp.json",
+      "sha256": "9ee598d695e05803346cbffb4f3eff818027377095f829b6ea311cf2607b6633"
+    },
+    {
+      "path": "plugins/nuncio/mcp.json",
+      "sha256": "b9f206356a225c02fd0370095169e58724e33fb932171dbbcfabd2389f3bc76e"
+    },
+    {
+      "path": "plugins/nuncio/plugin.json",
+      "sha256": "065276eb6db0356d6967d243a47d31406ec7b5659d6d683a5efe595a98dba7c6"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/agents/openai.yaml",
+      "sha256": "0420c28ff3d7a86f51955fa12293f7681295975d737d35d2affdeae116e66e4a"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/LICENSE",
+      "sha256": "0aacd4d57337e1a09d7239190cdac57ff1b17fce77fd953c4951e11a0253cfef"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/accounts.md",
+      "sha256": "de0fdbce97258df7c066dc86c98d5199930fee1d6b8b16425a7ba9cd9d23ebbd"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/browser.md",
+      "sha256": "9c70bffdca67cba2a0be978b1ce26244b51e1d5eb284e1bab95023dc6f9fc486"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/connection.md",
+      "sha256": "87a4a23d1c1d92bee6dab88ada1fd5c66fa815967166786601f37ed487a4331a"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/payments.md",
+      "sha256": "e2b08cd9a26cd3d50ffe024b9f43e4b6bc573bf1939d03ea42848ec007c5335b"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/requests-and-email.md",
+      "sha256": "dd008ff0044ac5edfcbcbe728eba1e2a0515ab19a1028dcd6a06f545c83568fc"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/research.md",
+      "sha256": "236f2d3933b44c198d942b68d143b5369e1a435df40456bd7bab3fb5617d22d5"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/secrets.md",
+      "sha256": "7db57f51d41b210ce255e4a90f30dd82d51eb3dcf617c33dd3f344d34a9fed40"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/service-instructions.md",
+      "sha256": "32a8ef8887ec70174e637cb9dbd2285406d00602dfc39e55dc7e4b79b17530d7"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/subscriptions.md",
+      "sha256": "34e93157fdf417490037e61b04184315c9021c34af2b31feda906a133ef67676"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/references/tool-catalog.md",
+      "sha256": "d5bac53dbdcfc4452a976d4aa4410bde8a3c97361b7f7a17eafe03c980361021"
+    },
+    {
+      "path": "plugins/nuncio/skills/nuncio/SKILL.md",
+      "sha256": "7bff3fea8d5b0192a454602886df40f61e8c614f6cd81ce8948e67959e0d68f1"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ad42f64198549634d0c8446d70092f9689a9f32635ee7f98a29c867b05c8029c"
+    },
+    {
+      "path": "releases/nuncio-v2.0.18.zip",
+      "sha256": "4c46ee5cb73bc1c87c93508d567eb98c55d263ca88e25d1a4d1a15232f1967cf"
+    },
+    {
+      "path": "releases/nuncio.zip",
+      "sha256": "4c46ee5cb73bc1c87c93508d567eb98c55d263ca88e25d1a4d1a15232f1967cf"
+    },
+    {
+      "path": "skills/nuncio/agents/openai.yaml",
+      "sha256": "0420c28ff3d7a86f51955fa12293f7681295975d737d35d2affdeae116e66e4a"
+    },
+    {
+      "path": "skills/nuncio/LICENSE",
+      "sha256": "0aacd4d57337e1a09d7239190cdac57ff1b17fce77fd953c4951e11a0253cfef"
+    },
+    {
+      "path": "skills/nuncio/references/accounts.md",
+      "sha256": "de0fdbce97258df7c066dc86c98d5199930fee1d6b8b16425a7ba9cd9d23ebbd"
+    },
+    {
+      "path": "skills/nuncio/references/browser.md",
+      "sha256": "9c70bffdca67cba2a0be978b1ce26244b51e1d5eb284e1bab95023dc6f9fc486"
+    },
+    {
+      "path": "skills/nuncio/references/connection.md",
+      "sha256": "87a4a23d1c1d92bee6dab88ada1fd5c66fa815967166786601f37ed487a4331a"
+    },
+    {
+      "path": "skills/nuncio/references/payments.md",
+      "sha256": "e2b08cd9a26cd3d50ffe024b9f43e4b6bc573bf1939d03ea42848ec007c5335b"
+    },
+    {
+      "path": "skills/nuncio/references/requests-and-email.md",
+      "sha256": "dd008ff0044ac5edfcbcbe728eba1e2a0515ab19a1028dcd6a06f545c83568fc"
+    },
+    {
+      "path": "skills/nuncio/references/research.md",
+      "sha256": "236f2d3933b44c198d942b68d143b5369e1a435df40456bd7bab3fb5617d22d5"
+    },
+    {
+      "path": "skills/nuncio/references/secrets.md",
+      "sha256": "7db57f51d41b210ce255e4a90f30dd82d51eb3dcf617c33dd3f344d34a9fed40"
+    },
+    {
+      "path": "skills/nuncio/references/service-instructions.md",
+      "sha256": "32a8ef8887ec70174e637cb9dbd2285406d00602dfc39e55dc7e4b79b17530d7"
+    },
+    {
+      "path": "skills/nuncio/references/subscriptions.md",
+      "sha256": "34e93157fdf417490037e61b04184315c9021c34af2b31feda906a133ef67676"
+    },
+    {
+      "path": "skills/nuncio/references/tool-catalog.md",
+      "sha256": "d5bac53dbdcfc4452a976d4aa4410bde8a3c97361b7f7a17eafe03c980361021"
+    },
+    {
+      "path": "skills/nuncio/SKILL.md",
+      "sha256": "7bff3fea8d5b0192a454602886df40f61e8c614f6cd81ce8948e67959e0d68f1"
+    },
+    {
+      "path": "skills.sh.json",
+      "sha256": "c174069fac8fd13047f675176fb3756ce45081bfb9c1408e2e3def144c4e84a9"
+    }
+  ]
+}

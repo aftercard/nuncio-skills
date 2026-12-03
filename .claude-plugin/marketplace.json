@@ -1,0 +1,14 @@
+{
+  "name": "nuncio-skills",
+  "owner": {
+    "name": "Nuncio"
+  },
+  "plugins": [
+    {
+      "name": "nuncio",
+      "source": "./plugins/nuncio",
+      "version": "2.0.18",
+      "description": "Nuncio purchasing and payment workflows through remote MCP."
+    }
+  ]
+}

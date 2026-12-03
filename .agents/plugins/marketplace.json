@@ -1,0 +1,20 @@
+{
+  "name": "nuncio-skills",
+  "interface": {
+    "displayName": "Nuncio Skills"
+  },
+  "plugins": [
+    {
+      "name": "nuncio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nuncio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    }
+  ]
+}

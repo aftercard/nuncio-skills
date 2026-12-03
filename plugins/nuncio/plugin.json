@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nuncio",
+  "version": "2.0.18",
+  "description": "Nuncio purchasing and payment workflows through remote MCP.",
+  "author": {
+    "name": "Nuncio"
+  },
+  "homepage": "https://nuncio.one",
+  "repository": "https://github.com/aftercard/nuncio-skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Nuncio",
+        "shortDescription": "Nuncio purchasing and payment workflows through remote MCP.",
+        "websiteURL": "https://nuncio.one"
+      }
+    }
+  }
+}
