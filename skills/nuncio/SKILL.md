@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires the Nuncio remote MCP connection. Browser checkout also requires a host-supported browser and permitted payment input/actions.
 metadata:
   author: Nuncio
-  version: "2.0.18"
+  version: "2.0.26"
 ---
 
 # Nuncio
@@ -26,7 +26,8 @@ For a precise delivery address needed for coverage, a quote or checkout, use
 [Secrets](references/secrets.md#delivery-details) before asking for private details.
 Use the area already provided while it is enough.
 
-Before resolving saved or missing form details, read [Secrets](references/secrets.md).
+Before choosing saved details or asking for missing ones, consult any Secrets
+snapshot already supplied by the host and read [Secrets](references/secrets.md).
 Retain usable saved fields and collect only missing requirements. Map every
 requested field once to its current template; follow that reference for mapping
 corrections and the original request's continuation.
@@ -37,13 +38,32 @@ Before asking task-preference questions, read [Research](references/research.md)
 and resolve the current saved defaults. Ask only what the next useful action needs.
 For ticket seller selection, use the [equivalent seller rule](references/research.md#choose-an-equivalent-ticket-seller).
 
+## Carry a purchase through one task
+
+1. For concrete research, booking, or buying, start the task before discovery
+   or a blocking question. Reuse a task supplied by the host. In an external
+   chat without one, call `begin_request_task` with a stable `clientRequestId`
+   and keep the returned task ID for the whole goal. Greetings, balance
+   checks, and standalone funding instructions need no task.
+2. Resolve applicable preferences and use `search_skills` for substantive
+   discovery. Verify comparable options with provider tools or the host's
+   browser. When a material selection is open, publish it with
+   `request_choice` on that task and continue from the recorded selection.
+   Use a faithful native picker or the returned request surface when needed.
+3. Use the host's browser for merchant checkout. Resolve relevant Secrets,
+   collect missing or protected inputs through the owning request, and
+   follow the exact payment approval and any funding continuation. Verify
+   the merchant outcome and finalize the original task when its goal is
+   complete. For a still-open external task, use `complete_checkout_task`
+   when the service has not already finalized it. Recover an uncertain result on the same payment operation.
+
 ## Choose the workflow
 
 | User intent | Start and focused guidance |
 | --- | --- |
 | Connect or recover sign-in | [Connection](references/connection.md). Reuse valid connections; use `get_aftercard_status` for optional diagnosis. |
 | Balance or spending | Call `get_payment_balance` directly for balance; use `list_recent_transactions` for scoped activity. Follow [payments](references/payments.md) for pagination and settlement distinctions. |
-| Clarify a task, research, compare or find a provider | [Research](references/research.md): consult `resolve_preferences` before optional questions and `search_skills` when guidance helps. `search_web`, `read_web_pages`, and `search_provider_access_methods` serve different facts. Use [choices](references/requests-and-email.md) for selecting concrete items or offers, and ask workflow questions in chat or through a native control. Research and choosing an option do not authorize buying. |
+| Clarify a task, research, compare or find a provider | [Research](references/research.md): consult `resolve_preferences` before optional questions and `search_skills` when guidance helps. Assemble the workflow from the applicable research blocks. Open discovery with a real decision usually prepares three filtered options. Use [choices](references/requests-and-email.md) for selecting concrete items or offers, and ask workflow questions in chat or through a native control. Research and choosing an option do not authorize buying. |
 | Pay, transfer, fund or recover a payment | [Payments](references/payments.md); use the current composed payment runs and their exact continuations. A price-only request ends at a quote. |
 | Checkout, sign-in, signup, an ordinary browser form or browser handback | [Browser and merchant accounts](references/browser.md). Check guest and saved access before asking. At a required login, inspect signup before opening a credential form. Continue the same task after handback. |
 | Use, save or change personal/organization details | [Secrets](references/secrets.md); metadata discovery precedes exact materialization. Explicit Save uses the supplied values and the current save contract. |
@@ -71,7 +91,7 @@ question or discovery; a greeting alone starts no task. For example, start with
 clarifies the goal. After a correction, reassess the title and update it when the
 objective or scope changes. Status questions, side questions and requests for
 more options preserve a still-accurate title. Update the same task through the
-host's naming controls; creating another remote task is not a way to rename it.
+host's naming controls when available.
 Keep the title consistent across chat and activity views. A title grants no
 purchase or submission authority.
 
@@ -106,13 +126,14 @@ purchase or submission authority.
 
 ## Recover from a blocked step
 
-Keep working toward the same goal. Inspect the current state and try one
-targeted repair when it is safe and has a reason to work. If the route is
-blocked, try a different eligible route within the current time and cost
-limits. Keep the user's constraints and any verified results. Choose routine
-recovery steps yourself. Ask only for required information, a material choice
-or a step that needs the user. When useful paths are exhausted, report what
-you verified, the remaining blocker and any concrete next step. Use the
+When a source, tool or option fails, inspect what happened and try a targeted
+repair when safe and worth trying. If it stays blocked, try another permitted
+source, tool or equivalent option within the user's constraints and current
+time and cost limits.
+Carry forward verified results and handle routine recovery yourself.
+When optional evidence is still missing, deliver the verified result with
+the gap called out. When a required fact or decision is still missing,
+finish any independent work and ask only for what the next step needs. Use the
 [browser recovery](references/browser.md#recover-from-a-browser-blocker) and
 [exact operation recovery](references/payments.md#observe-and-recover-the-same-operation)
 rules when a form or a possibly submitted action is involved.
@@ -129,7 +150,9 @@ Answer the user after a lookup succeeds; a silent operational read alone is
 not a public reply. An explicitly presented result card already answers the
 user. When it fulfills the goal, finish the task and end the turn without an
 ordinary restatement of its title, price, source or caveats. A genuinely new
-blocker or necessary next action can follow once.
+blocker or necessary next action can follow once. For completed discovery,
+include the [next-step invitation](references/research.md#close-discovery-with-a-next-step)
+once in the card message or the final reply.
 After a visible selection receipt, say only the next meaningful action, for
 example “Great, I'll check available seats and the current price.” Keep the
 selected option's facts in its receipt; follow [choices](references/requests-and-email.md).

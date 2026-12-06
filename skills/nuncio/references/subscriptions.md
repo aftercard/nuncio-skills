@@ -139,3 +139,8 @@ click. Preserve the exact selected subscription and existing cancellation effort
 through handoff, support-mail replies and continuation; an acknowledgement does
 not prove cancellation. Read linked correspondence using the existing supported
 mail flow, and keep [email authorization](requests-and-email.md) intact.
+
+For example, if the merchant shows renewal off for the selected plan and
+access through June 30, report those two observed facts separately. If later
+mail conflicts with that result, verify the same plan's current state and
+report renewal as unconfirmed while the evidence conflicts.

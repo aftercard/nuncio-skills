@@ -7,7 +7,7 @@
     {
       "name": "nuncio",
       "source": "./plugins/nuncio",
-      "version": "2.0.18",
+      "version": "2.0.26",
       "description": "Nuncio purchasing and payment workflows through remote MCP."
     }
   ]

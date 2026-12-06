@@ -41,7 +41,7 @@
   },
   {
     "name": "begin_request_task",
-    "description": "Create or resume a general task using a stable clientRequestId and unchanged create inputs. Replay returns its current state. Creates no request and authorizes no downstream action.",
+    "description": "Start an independent actionable goal before its first blocking question or discovery. Reuse an existing task for the same goal. When starting, use a stable clientRequestId and unchanged create inputs. Replay returns its current state. Creates no request and authorizes no downstream action.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -111,7 +111,7 @@
   },
   {
     "name": "complete_checkout_task",
-    "description": "Close a checkout using observed merchant evidence or approved user-completed enrollment. Workflow completion can precede payment settlement. For new billing details observed after the checkout closed, use update_subscription_details on the existing subscription.",
+    "description": "Close the original open task after the goal is achieved. For checkout, use observed merchant evidence or approved user-completed enrollment. Workflow completion can precede payment settlement. For new billing details observed after the checkout closed, use update_subscription_details on the existing subscription.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -151,7 +151,7 @@
   },
   {
     "name": "create_topup_link",
-    "description": "Return the signed-in Nuncio wallet top-up link for deposits and conversion quotes.",
+    "description": "Return the one-time Nuncio wallet top-up link for deposits and conversion quotes.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -211,7 +211,7 @@
   },
   {
     "name": "get_aftercard_capabilities",
-    "description": "Read current payment-rail eligibility, execution mode, environment, and build identity for the selected agent.",
+    "description": "Read payment readiness. When asked which networks or assets Nuncio can send to, set listTransferAssets to true for the current wallet inventory. To check a particular network and token, use relayAssetLookup.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -221,7 +221,7 @@
   },
   {
     "name": "get_aftercard_runtime_status",
-    "description": "Read the connected agent's identity, status, and resolved Secret policies with their revisions.",
+    "description": "Read the connected agent's identity, status, configured USD spending limits, and resolved Secret policies with their revisions.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -231,7 +231,7 @@
   },
   {
     "name": "get_aftercard_status",
-    "description": "Read connected account/agent status, scoped payment-rail eligibility, and Secret policies. Each section reports its own availability; this check authorizes no spending.",
+    "description": "Read connected account and agent status, the connected agent’s configured USD spending limits, scoped payment-rail eligibility, and Secret policies. Each section reports its own availability; this check authorizes no spending.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,
@@ -601,7 +601,7 @@
   },
   {
     "name": "resolve_browser_form_values",
-    "description": "Resolve saved and missing form values. Keep partial saved selections; collect only missing requirements. Suggest a name and description for the reusable item each savable group represents. Replay original inputs/clientRequestId after collection. Excludes cards, OTPs and wallet secrets; host fills.",
+    "description": "Resolve saved and missing form values. After a recorded decision, resume with taskId and resumeRequestId only. If an older request requires original inputs, replay them unchanged. For a single booking contact, use contactProfile with field profileField mappings, or use explicit groups and candidateAssemblies. Keep partial saved selections and collect only missing requirements. Adapt released phoneParts to current rendered controls. Excludes cards, OTPs and wallet secrets; host fills.",
     "annotations": {
       "readOnlyHint": false,
       "destructiveHint": false,
@@ -781,7 +781,7 @@
   },
   {
     "name": "show_topup",
-    "description": "Open the signed-in Nuncio wallet top-up page for Base USDC deposits and conversion quotes.",
+    "description": "Open the one-time Nuncio wallet top-up page for Base USDC deposits and conversion quotes.",
     "annotations": {
       "readOnlyHint": true,
       "destructiveHint": false,

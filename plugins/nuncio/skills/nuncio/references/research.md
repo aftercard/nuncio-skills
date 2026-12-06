@@ -67,6 +67,62 @@ an attribute shared by all options reveals no preference. Choosing among three
 nonstop flights therefore says nothing about a lasting nonstop preference.
 One observation supports at most a tentative inference, not a proven habit.
 
+## Assemble discovery from the user's intent
+
+Once the intent is clear enough to act, choose the blocks that advance this
+request. Combine or reorder independent work and revisit a block when new
+evidence changes the decision. A price check on an exact listing can go
+straight to verifying the current total and answering. Open-ended discovery
+with a real decision aims for one useful shortlist, usually three distinct,
+eligible options. Follow an explicit count or delegated decision.
+
+Build the shortlist in task context as you work. Accumulate each candidate's
+identity, exact links, eligibility, features, comparable prices and terms,
+photo references, and remaining gaps. Merge duplicate items or properties
+and retain distinct seller or rate evidence. Keep useful unverified leads and
+remember why candidates were ruled out. Decide what to search or enrich next
+based on which gap could change the user's decision. Collect useful photos
+while the matching listing is open. Open the photo viewer for shortlisted
+properties and rooms, and keep that exact gallery with each candidate.
+Append distinct matching views from credible sources as useful. The first
+good match is a candidate.
+Continue while another useful route can improve the shortlist within the
+task's limits. Deliver once the requested comparison is sufficient or useful
+routes are exhausted. If fewer options qualify, say why.
+
+1. **Set the scope.** Capture hard requirements, preferences, budget, and
+   seller flexibility. Load the relevant dynamic guides. Use the provider
+   index for structured inventory and public search for listings and evidence.
+2. **Gather candidates.** Collect enough distinct candidates to survive
+   filtering. Split independent sources or candidate groups across native
+   subagents when supported and useful. Deduplicate and keep usable results
+   when a rate sells out, a page is blocked, or a source fails. Try the next
+   useful source or candidate within the current limits.
+3. **Filter and rank.** Verify hard requirements and use the domain guide to
+   rank the survivors. Disclose missing optional evidence. Keep promising
+   leads with unverified requirements separate from verified choices.
+4. **Look for a better price.** Compare payable totals for equivalent terms
+   across eligible sellers for the leading candidates. Use a bounded pass,
+   parallelizing independent checks when useful. Respect the chosen seller.
+5. **Present the choice.** Save one choice for real alternatives, aiming for
+   three and using fewer or more when appropriate within the tool limit.
+   Include why each fits, price basis, exact links, caveats, and relevant
+   photos. Present a single result or informational comparison directly.
+   If the user wants to decide before the next stage and only one result
+   qualifies, show its card and ask one short question in chat. Keep the
+   task open for that answer.
+
+After the choice, continue the same task from the recorded option. A focused
+price and availability recheck can find a cheaper equivalent when the seller
+is flexible. Keep the exact item or rate and its material terms. Bring material
+changes back to the user as a decision and use the existing checkout approval
+when the user wants to buy.
+
+If the useful routes are exhausted, deliver the verified partial result or
+explain which required evidence remains unavailable. A bounded research turn
+can finish with an honest result. Keep an actionable choice pending for the
+recorded decision.
+
 Call `search_skills` for substantive open research once the task is clear
 enough, or earlier when a guide can resolve a blocker. Read the relevant bodies
 and scope notices. For a known merchant or an active checkout, follow the
@@ -90,6 +146,12 @@ URL in the browser; inspect notices, page status and truncation. Exhausted
 platform search credits do not require a customer top-up. This fallback does
 not replace specialist inventory or an explicitly chosen merchant.
 
+For example, search for “cabin bag dimensions Example Airline” with the
+objective of verifying the current fare's allowance, then read the airline's
+policy and check independent traveler reports separately if relevant. Keep
+private account pages, signed links and task-only personal details in their
+authorized tools rather than sending them to public search or extraction.
+
 Use `search_provider_access_methods` for structured provider discovery and live
 inventory, such as travel offers. For flights, try FLI Google Flights first;
 use a paid provider fallback only for a concrete FLI failure, an unsupported
@@ -109,6 +171,21 @@ provider follow-up. Explain a provider failure before
 falling back to public research and browser verification.
 An informational provider call may be different from an authorized paid API
 call; check its effects and required approval before invoking it.
+
+## Close discovery with a next step
+
+End a completed discovery with one short, upbeat invitation in the user's
+language. Offer the next action the result supports, such as “Want me to
+recheck the fare and get it ready to book?” or “Nice find! Want me to check
+early check-in?” After a partial search, offer a useful refinement. Respect
+the user's scope and carry out an already requested next step directly.
+
+Use ordinary reply text, or the message accompanying the result cards when
+they are the public answer. A pending choice or required action already gives
+the user a next step. Reserve `request_choice` for an actual unresolved
+selection among concrete options. The optional invitation leaves completed
+research finished. If the user accepts, continue from the saved result where
+supported, verify current terms and follow the normal checkout approval.
 
 ## Choose an equivalent ticket seller
 
@@ -146,11 +223,19 @@ follow [choices and human input](requests-and-email.md). Ask workflow questions
 in chat or through a native control. Carry out a clear instruction and ask
 again only when a new blocker changes what you can do.
 
-For accommodation, inspect overall and cleanliness ratings and material recent
-reviews against the user's requirements before recommending a room/rate. State
-poor ratings or concrete concerns alongside total stay price, deposit, remaining
-payment and surcharges. Attribute review reports to their source. Use the
-existing hotel guide for room-level location, occupancy and cancellation checks.
+Compare equivalent offers by the full payable price in the charge currency,
+including taxes and mandatory fees. Show payment timing and refundable holds
+when they matter. Count restricted discounts once eligibility and the
+checkout amount are verified. Show pending rebates and future credits
+separately from the amount payable.
+
+For hotel research, use `search_skills` with the destination and known stay
+requirements. Use the returned hotel guidance for the comparison and room
+decision. If the guide is unavailable, continue with the shared research
+workflow and verify the selected offer. Check the overall rating and, when
+available, cleanliness ratings and relevant recent guest reports. Verify
+required room conditions from the bookable offer and attribute review
+findings to their sources.
 
 For search controls, domain filters express hard source constraints; they are
 not a reason to exclude useful independent reviews. Publication-date filters

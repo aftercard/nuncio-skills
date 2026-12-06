@@ -26,7 +26,12 @@ reconstruction. Unknown amounts or currencies remain unknown.
   `assetId: erc20:usdc` and `network: eip155:8453` when the connected capability
   advertises that tuple. Pass the same six-decimal USDC quantity for principal
   and maximum debit. For a Relay transfer, use the destination asset for
-  principal (satoshis for BTC). Omit maximum debit for a fee quote in the
+  principal (satoshis for BTC, wei for Ethereum ETH). When the wallet advertises
+  `slip44:60` on `eip155:1` and the user asks for a dollar value in ETH, look up
+  a current ETH/USD rate, compute the ETH quantity in wei, and use the normal
+  approval to show the quoted total. An explicit total spending cap stays in
+  Base USDC units. The wallet supplies the refund address automatically.
+  Omit maximum debit for a fee quote in the
   regular approval, or pass the user's exact total Base USDC cap in
   six-decimal units. Use the standard Nuncio payment request when approval
   is required. A matching Auto-Approve rule may approve the transfer within its
@@ -53,6 +58,16 @@ reconstruction. Unknown amounts or currencies remain unknown.
   be tightened to the accepted fee-inclusive debit, but must remain at least
   the quoted debit and no greater than the preview maximum. Expired or changed
   terms require a fresh preview and acceptance before execution.
+  The current price preview accepts GET with no request body. For example,
+  set `httpRequest` to
+  `{requestVersion: 1, url: "https://seller.example/quote", method: "GET", headers: {}, body: null}`
+  using the actual documented seller URL and headers, plus a stable
+  `clientRequestId`. If that request cannot be previewed, report the available
+  pricing evidence and stop there. For approved paid calls, use the exact
+  documented request and a fee-inclusive limit in USD atomic units. An absent
+  body is `null`; an explicitly empty body is a Base64 body with empty content.
+  A private purchase result requires the supported continuation for that
+  owner and operation.
 - Browser: `begin_checkout_task` binds the exact intended checkout; it
   neither opens nor controls the merchant page. Follow [browser execution](browser.md)
   for preparation, saved/current-run ordinary values, filling and observation.
@@ -63,6 +78,11 @@ records; one record’s status does not establish another’s outcome. Approval 
 Do not ask for a redundant chat confirmation before or after Nuncio's
 approval, repeat an approval, or replace it with a generic action request.
 The host's own permissions and required confirmations still apply.
+
+Answer side questions about a pending approval before waiting again. Keep
+the exact request and resume with the returned task ID and cursor. A timeout,
+interruption, or unavailable link calls for reading the same request or run.
+An activity link cannot stand in for the approval link.
 
 ## Choose a checkout card
 
@@ -153,6 +173,11 @@ replacement.
 | `foregroundAction: await_settlement_notification` | End foreground polling and report the submitted/pending outcome once. Retain the same operation for the service notification or a later requested status read. |
 | Dispatch or merchant submission uncertain | Recover/reconcile the same operation; do not resume its submission or create a replacement. |
 
+A spend-limit block follows its returned policy action. An idempotency
+conflict needs the existing operation and its original input; a new key
+could create another payment. Distinguish a reported absent operation from
+an unknown creation outcome, and follow the returned recovery in either case.
+
 ## Observe and recover the same operation
 
 Use `get_payment_operation` for the exact payment and
@@ -184,9 +209,26 @@ User cancellation preempts further payment actions. Use
 `cancel_checkout_task` for the exact workflow and follow cleanup and
 same-operation reconciliation. Cancellation is not proof of refund, release
 or settlement. Report preserved recovery state honestly and continue normal
-browsing or independently authorized work when available. Use
-`fail_checkout_task` only for an open workflow when its native terminal
-failure/cleanup contract directs it; preserve existing terminal outcomes.
+browsing or independently authorized work when available.
+
+### Close a terminal checkout failure
+
+Before ending the turn after a failed checkout, check the exact checkout and
+its payment operation. A staged card or a checkout ready for the host browser
+still has a next step. Continue the approved checkout while that step is
+available. Preserve an actionable approval, funding or verification step,
+and reconcile possible submission on the same operation. If a payment or
+merchant failure leaves a safe, authorized continuation, follow it.
+
+When the exact checkout cannot proceed before submission, or the payment
+definitively failed, and no authorized continuation remains, close the open
+checkout with `fail_checkout_task` before giving the final reply. Use the
+checkout's payment task ID, a stable idempotency key, a failure code, and
+the verified reason in the failure message and summary. Follow the returned
+cleanup disposition and next action. When the result confirms workflow
+`error` and no remaining recovery, report that the task failed and say why.
+Keep an uncertain or recoverable operation on its existing path, and
+preserve any terminal outcome already recorded.
 
 To describe an old payment as safely released for replacement, read its current
 closed workflow and require `cleanupDisposition: released_pre_submit` or

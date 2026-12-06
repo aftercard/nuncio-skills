@@ -15,6 +15,22 @@ policy. Ask once by name for material ambiguity or consent, not for values
 that discovery already establishes are available. Chat context does not skip
 discovery. For transfers, resolve address, network and asset together.
 
+## Use the saved Secrets snapshot first
+
+Read the snapshot supplied at task start when available. Identify whose
+details the task needs, then use each record's description, type, and scope to
+decide if it applies. Preserve the user's original description. Treat it as
+evidence about intended use within the current task and reuse policy.
+
+If the snapshot is missing, a literal search has no match, or more candidates
+could fit, use a targeted footprint by entity or metadata with the actual URL
+and purpose. Follow the cursor with unchanged filters when needed. If an
+excerpt could change the choice or the item appears in
+`detailsRequiredSecretIds`, read its full metadata with `get_secret`.
+An unavailable read or a partial page does not establish that details are
+absent. Obtain a current scoped footprint before selecting exact revisions
+and releasing values.
+
 ## Delivery details
 
 Use the supplied city, neighborhood or postcode while it supports the next
@@ -39,23 +55,27 @@ payment follow their own applicable approval rules.
 
 ## Named transfer recipients
 
-For “send USDC on Base to Sam”, discover matching person/organization metadata
-and bind the intended entity before selecting its `address.crypto` Secret.
-Two people named Sam require a name or context clarification. Materialize the
-selected `address`, `network` and `asset` together through the current task.
-Use descriptions and tags to select records. If saved details conflict with
-the requested network or asset, clarify the conflict before starting payment.
-Use the exact authorized tuple with `run_crypto_transfer`. A complete tuple
-explicitly supplied for this transfer needs no Secrets lookup.
+For “send USDC on Base to Sam”, consult the snapshot and match Sam's entity
+before selecting any wallet. Use the item description to judge which of Sam's
+`address.crypto` records fits. A wallet saved under Me or another recipient
+is irrelevant even if its type, asset, or network matches. Two plausible
+people named Sam require one name or context clarification before any value
+release. A saved network or asset conflict requires clarification before
+payment. For a usable wallet, materialize the exact address, network and asset
+with the intended entity binding and use the authorized tuple for the
+transfer. A complete tuple explicitly supplied for this transfer needs no
+Secrets lookup.
 
 For a missing receiving address, show the existing secure Crypto recipient
 form. Discover `address.crypto` with `list_secrets` and use the typed
 `resolve_browser_form_values` mapping below. Use the current Nuncio wallet
 page as the URL for both the footprint and resolver, with the same purpose.
-Keep compatible saved selections and map every requested field. Let the
-resolver collect only missing details. Keep an asset or network already
-supplied for this transfer as a task fact. Bind a known entity or propose the recipient's
-explicit name when available. Present the returned request once and continue
+When an exact recipient search finds no usable saved fields, go directly to
+the form with one empty candidate assembly
+`[{ "selections": [], "entityBindings": [], "targetBindings": [] }]`.
+Keep compatible saved selections only from that recipient and map every
+requested field. Let the resolver collect only missing details. Keep an asset or network already supplied for this transfer as a task fact.
+Bind a known entity or propose the recipient's explicit name when available. Present the returned request once and continue
 the same resolver after the recorded decision. Tell the owner to choose
 **Use once** for transfer-only collection. Collect the address in the secure
 form and verify its network and asset with the authorized transfer before use.
@@ -295,17 +315,21 @@ original fingerprint and follow its owning continuation instead. Report a
 remaining blocker only after a supported correction cannot resolve it; a
 mapping error alone is not a reason to abandon the selected checkout.
 
-For one logical telephone input, request one canonical phone field. Separate
-rendered controls use `phoneTargets` on that field with exact targetRef, label
-and projection: full, national, calling_code or country. A country select needs
-its rendered ISO-country to option-value mapping. Telephone country is not the
-person's profile country. The containing ready field supplies `phoneParts`
-(fullPhone, countryCode, phone, optional country) alongside projected phone targets.
-Fill only current rendered controls. A target marked `mappingRequired` deliberately
-has no projected value: use that field's `phoneParts` and complete current options.
-If country is absent and the mapping remains ambiguous, ask only the missing fact;
-a calling code such as +1 does not establish country. Correct the browser mapping
-without recollection or a new approval.
+For one booking contact, use `contactProfile` with the exact person and one
+`profileField` per logical field. Use explicit `collectionGroups` and
+`candidateAssemblies` for other forms. Each call uses one mapping style.
+
+Request one canonical phone field. After release, use `phoneParts` (fullPhone,
+countryCode, phone, optional country) to match the current rendered controls.
+For example, enter digits in a numeric calling-code input and use the exact
+option value for a country select. The agent may adapt the presentation while
+preserving the underlying fact. Telephone country and residence country are
+separate requirements. `phoneTargets` remains available for verified
+projections. If a target returns `mappingRequired`, use the logical phone and
+re-observe the merchant controls. If the remaining ambiguity is the control,
+hand over that field in the same browser. Ask only for a genuinely missing fact.
+A calling code such as +1 does not establish country. Keep the same release
+when correcting presentation or filling a re-rendered field.
 
 ## Present and continue the request
 
@@ -318,7 +342,7 @@ question beside an already visible request.
 | Result or decision | Next action |
 | --- | --- |
 | `ready` | Map and fill the complete authorized batch; optional collected extras are not task output. |
-| `kind: request_required` | Present its secure request; after fulfillment replay the original resolver and key, including its original footprint revision after Save. |
+| `kind: request_required` | Present the secure request once. After a recorded decision, resume a form using `resolve_browser_form_values` with only `taskId` and `resumeRequestId`. |
 | Saved candidate conflict | Use the returned chooser once. The user selects an exact stored option. Then replay the original resolver and key. Honor the separate field-release decision. |
 | Declared Provide different details | The user can select the stored alternative through the chooser, then the original resolver switches to fresh collection with the same inputs. An account change that obsoletes a saved sign-in prompt uses the request withdrawal path in [Requests](requests-and-email.md). |
 | `saveOutcome.status: saved` | Confirm the returned item/field labels without values. |
@@ -327,11 +351,15 @@ question beside an already visible request.
 
 Approval and collection can be separate service-issued stages of the same form.
 Keep one active decision per stage; a status question does not create another.
-After Save/Use once or context loss, first recover the exact original resolver,
-body, task and clientRequestId and read its recorded decision. A saved optional
-Full name/sex extra was not released unless included in the ready output; obtain
-only a newly needed field through its supported policy. Never re-request the
-already resolved document number because that extra was not in the old batch.
+Read the recorded decision before continuing. The form resolver uses its stored
+mapping and shares one transient retry with the agent. If an older request
+reports that stored replay is unavailable, use the original form arguments and
+clientRequestId if available. Standalone `materialize_secrets` still replays its
+original input. If the service is temporarily unavailable after recovery, retain
+the offer and report the task as paused. A definitive pre-submission blocker
+with no pending action follows the host's booking failure path. A saved optional
+extra is usable only if included in the ready batch. Collect only newly needed
+fields through the applicable policy.
 
 ## Website login correction
 
@@ -368,6 +396,22 @@ updates the existing revision-bound login. A new correction after a fulfilled
 login attempt is a distinct intent/key; retry that same correction unchanged.
 A request-slot or revision conflict requires reading/reconciling the existing
 request, not opening parallel forms or restarting the purchase.
+
+## Manage existing Secret records
+
+Use one requested site or all-sites scope with the applicable status filter.
+Use `list_secrets` or `get_secret` for silent metadata reads and
+`show_secrets` for an explicit view. Use the exact item and current revision
+for `update_secret` or `delete_secret`, which archives editable records.
+Restore through `update_secret` with `status: "active"` only when requested.
+If the revision changed, read the same record and reevaluate the change.
+
+For purchasing research, use `get_secret_profile_context` for the intended
+person before asking for age. Supply the date of the stay or departure.
+The consent-required status means a source exists; use its supported consent path when
+the task needs it. Distinguish that from missing, ambiguous, or unavailable
+data. Use the calculated age for the task and leave the underlying birth
+date private.
 
 ## Explicit Save and updates
 

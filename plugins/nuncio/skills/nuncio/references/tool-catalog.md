@@ -20,7 +20,7 @@ Create or resume a checkout task with a stable clientRequestId and unchanged cre
 
 ## begin_request_task
 
-Create or resume a general task using a stable clientRequestId and unchanged create inputs. Replay returns its current state. Creates no request and authorizes no downstream action.
+Start an independent actionable goal before its first blocking question or discovery. Reuse an existing task for the same goal. When starting, use a stable clientRequestId and unchanged create inputs. Replay returns its current state. Creates no request and authorizes no downstream action.
 
 ## call_provider_mcp_tool
 
@@ -48,7 +48,7 @@ Read one task request without presenting its view or claiming submitted values.
 
 ## complete_checkout_task
 
-Close a checkout using observed merchant evidence or approved user-completed enrollment. Workflow completion can precede payment settlement. For new billing details observed after the checkout closed, use update_subscription_details on the existing subscription.
+Close the original open task after the goal is achieved. For checkout, use observed merchant evidence or approved user-completed enrollment. Workflow completion can precede payment settlement. For new billing details observed after the checkout closed, use update_subscription_details on the existing subscription.
 
 ## confirm_request_otp
 
@@ -64,7 +64,7 @@ Create typed Secret metadata under an entity. Use save_secret for supplied value
 
 ## create_topup_link
 
-Return the signed-in Nuncio wallet top-up link for deposits and conversion quotes.
+Return the one-time Nuncio wallet top-up link for deposits and conversion quotes.
 
 ## decide_request
 
@@ -88,15 +88,15 @@ Record checkout failure with its stable key, code, and message. Preserve cleanup
 
 ## get_aftercard_capabilities
 
-Read current payment-rail eligibility, execution mode, environment, and build identity for the selected agent.
+Read payment readiness. When asked which networks or assets Nuncio can send to, set listTransferAssets to true for the current wallet inventory. To check a particular network and token, use relayAssetLookup.
 
 ## get_aftercard_runtime_status
 
-Read the connected agent's identity, status, and resolved Secret policies with their revisions.
+Read the connected agent's identity, status, configured USD spending limits, and resolved Secret policies with their revisions.
 
 ## get_aftercard_status
 
-Read connected account/agent status, scoped payment-rail eligibility, and Secret policies. Each section reports its own availability; this check authorizes no spending.
+Read connected account and agent status, the connected agent’s configured USD spending limits, scoped payment-rail eligibility, and Secret policies. Each section reports its own availability; this check authorizes no spending.
 
 ## get_agent_email_send
 
@@ -244,7 +244,7 @@ Read the wallet address for native USDC on Base or open Nuncio for a conversion 
 
 ## resolve_browser_form_values
 
-Resolve saved and missing form values. Keep partial saved selections; collect only missing requirements. Suggest a name and description for the reusable item each savable group represents. Replay original inputs/clientRequestId after collection. Excludes cards, OTPs and wallet secrets; host fills.
+Resolve saved and missing form values. After a recorded decision, resume with taskId and resumeRequestId only. If an older request requires original inputs, replay them unchanged. For a single booking contact, use contactProfile with field profileField mappings, or use explicit groups and candidateAssemblies. Keep partial saved selections and collect only missing requirements. Adapt released phoneParts to current rendered controls. Excludes cards, OTPs and wallet secrets; host fills.
 
 ## resolve_preferences
 
@@ -316,7 +316,7 @@ Present a page of workflow tasks on request. Follow pagination.nextPage as the i
 
 ## show_topup
 
-Open the signed-in Nuncio wallet top-up page for Base USDC deposits and conversion quotes.
+Open the one-time Nuncio wallet top-up page for Base USDC deposits and conversion quotes.
 
 ## update_preference
 

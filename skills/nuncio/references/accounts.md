@@ -53,6 +53,12 @@ requested check reads the same operation; invoice capture creates no reminder
 or background waiting task. A purchased download belongs to product delivery,
 not receipt attachment.
 
+When receipt routing is unspecified, use the address actually submitted and
+the verified mailbox identity if they are known. Otherwise report routing as
+unknown. If the user later supplies one supported original for an unambiguous
+operation, attach it under the existing authority. Ask once when the file or
+operation could match several purchases.
+
 For recurring checkout, signup/enrollment, next-charge questions, cancellations
 and handoffs, read [subscriptions](subscriptions.md).
 

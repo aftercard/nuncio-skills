@@ -3,12 +3,30 @@
 ## Choices and human input
 
 Reserve `request_choice` for selecting among two to eight concrete items,
-variants or observed offers. Use the current session or `begin_request_task`.
+variants or observed offers. Aim for three distinct verified options in open
+discovery, within that limit and the user’s requested count. Use the current
+session or `begin_request_task`.
 This includes actual size variants, flights and offers for the same product
 from different sellers. Use a lower-case semantic type and preserve observed
 prices, exact detail URLs, relevant listing photos and comparison limits.
-Prepare relay references while the source is available and keep distinct,
-relevant photos. A single result or factual comparison can be presented directly.
+Prepare gallery references while the source is available. Use the listing's
+viewer, next page and lazy-loading controls to collect all distinct useful
+photos within the task budget. Preserve useful source order and keep the most
+important views first. For the same verified property or exact room, append
+distinct views from credible alternate sources. Label property context on a
+room card and keep it separate from exact-room photos. Prefer public links
+that load on demand. Reserve copying for a few important blocked views.
+A single result or factual comparison can be presented directly.
+
+Before sending a substantive choice, inspect the options you are about to show
+from the user's perspective. Can they tell why each fits, how they differ, and
+what each costs on the same basis? Include the decisive features, terms,
+relevant photos, exact links, and material gaps. For a visual decision, collect
+varied matching photos that show the important differences. Check actual
+prepared coverage for both the hotel and the exact room. If the source offers
+more useful photos, finish the gallery pass before publishing. If a useful check can resolve a gap that could change the choice,
+do it before publishing. Otherwise disclose the gap and present the eligible
+options or the useful partial result.
 
 For workflow and follow-up questions, ask in chat or use an appropriate
 native control. For example, ask “Would you rather contact the seller yourself,
@@ -28,6 +46,14 @@ Once that saved question is visible, it is the complete public question.
 When the host automatically resumes saved decisions, end the turn with an
 empty ordinary answer. Other hosts continue the same decide/wait path through
 their native input or bounded request wait; a timeout does not create a decision.
+
+Use a single faithful fallback if a native picker cannot show a qualification
+that would change the decision. On a host that supports chat answers to an
+existing generic choice, map an unambiguous ordinal or exact title to the
+stored option ID. Use `decide_request` with `confirmed` and that
+`selectedChoiceId`, then read the recorded result. Ask once if two options fit.
+This path is for generic choices; keep payments and Secrets on their own
+decision paths.
 
 If a native picker is dismissed on a host without automatic resume or a
 persistent request card, present the same stored options once more through that
@@ -90,6 +116,11 @@ Keep one request and exact continuation while waiting. Only a service-issued
 approval OTP path may accept an approval code as directed; never confuse it
 with OAuth, merchant login or Secrets values, which keep their secure inputs.
 
+An interrupted wait returns control. When work resumes, check the same
+`taskId` and `requestId`; continue waiting only while the request is active.
+Offer `confirm_request_otp` only when that exact request advertises
+`otpAvailable`, using the owner's fresh code for that request.
+
 ## Reminders while waiting for the user
 
 When the host supports a delayed wait reminder, prepare one for each blocking
@@ -138,6 +169,9 @@ Continue its exact approval with `wait_request`, then `send_agent_email`
 only as the owned next action permits, retaining the exact approved draft
 and all request/send identities. Any material draft change needs its owning
 approval path, not a silent substitution.
+
+Keep the selected owner's mailbox. If it is unavailable, report that
+limitation and retain the approved draft or existing send identity.
 
 Read `get_agent_email_send` for the same send after uncertain submission.
 Do not prepare a replacement or send again because the result was lost.
